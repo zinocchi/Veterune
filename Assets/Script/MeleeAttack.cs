@@ -11,12 +11,15 @@ public class MeleeAttack : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButton(0) && attackCooldown <= 0)
+        if (attackCooldown <= 0)
         {
-            Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackRange);
-            for (int i = 0; i < enemiesToDamage.Length; i++)
+            if (Input.GetMouseButtonDown(0))
             {
-                enemiesToDamage[i].GetComponent<EnemyDMG>().takeDamage(damage); 
+                Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackRange);
+                for (int i = 0; i < enemiesToDamage.Length; i++)
+                {
+                    enemiesToDamage[i].GetComponent<EnemyDMG>().takeDamage(damage); 
+                }
             }
             attackCooldown = startAttackCooldown;
         }
@@ -24,5 +27,10 @@ public class MeleeAttack : MonoBehaviour
         {
             attackCooldown -= Time.deltaTime;
         }
+    }
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(attackPos.position, attackRange);
     }
 }
