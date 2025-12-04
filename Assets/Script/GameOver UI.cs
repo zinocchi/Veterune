@@ -10,16 +10,13 @@ public class GameOverUI : MonoBehaviour
         if(gameOverPanel != null)
             gameOverPanel.SetActive(true);
 
-        // Stop time (optional)
         Time.timeScale = 0f;
     }
 
     public void RestartGame()
     {
-        // Resume time
         Time.timeScale = 1f;
 
-        // Reload current scene
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }

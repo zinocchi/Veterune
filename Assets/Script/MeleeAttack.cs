@@ -18,7 +18,7 @@ public class MeleeAttack : MonoBehaviour
                 Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackRange);
                 for (int i = 0; i < enemiesToDamage.Length; i++)
                 {
-                    enemiesToDamage[i].GetComponent<EnemyDMG>().takeDamage(damage); 
+                    enemiesToDamage[i]. GetComponent<EnemyDMG>().takeDamage(damage); 
                 }
             }
             attackCooldown = startAttackCooldown;
